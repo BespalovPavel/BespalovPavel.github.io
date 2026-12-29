@@ -90,6 +90,7 @@
     {
       "group": "Инфраструктура и инструменты",
       "items": [
+        "pytest",
         "Docker",
         "Docker Compose",
         "Git",
