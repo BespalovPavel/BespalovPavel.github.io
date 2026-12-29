@@ -1,0 +1,254 @@
+{
+  "categories": [
+    { "id": "all", "label": "Все" },
+    { "id": "backend", "label": "Backend" },
+    { "id": "ai", "label": "AI / LLM" },
+    { "id": "ml", "label": "ML / DL" },
+    { "id": "cpp", "label": "C++ / Системы" }
+  ],
+  "projects": [
+    {
+      "id": "myquiztime",
+      "visible": true,
+      "featured": true,
+      "title": "MyQuizTime — платформа интерактивных викторин с генерацией тестов",
+      "period": "Август 2025 — Июль 2026",
+      "categories": ["backend", "ai"],
+      "badges": [
+        { "text": "Флагман", "type": "accent" },
+        { "text": "Backend + AI", "type": "green" }
+      ],
+      "subtitle": "Сервис для создания, проведения и прохождения викторин в реальном времени (или локально). Автоматически собирает вопросы из PDF/DOCX/TXT с помощью локальной LLM.",
+      "metrics": [
+        { "value": "30 → 7 мин", "label": "ускорение генерации теста" },
+        { "value": "100%", "label": "валидный JSON на выходе" },
+        { "value": "~45 → 10 мин", "label": "подготовка теста автором" }
+      ],
+      "result": "",
+      "details": [
+        {
+          "label": "Backend и real-time",
+          "text": "серверная часть на FastAPI + WebSockets. Состояние игровых комнат и синхронизация участников вынесены в Redis, реализовано восстановление сессии при обрыве связи."
+        },
+        {
+          "label": "База данных",
+          "text": "PostgreSQL с полями JSONB для полиморфных типов вопросов (выбор, порядок, пары, открытый ввод) без усложнения реляционной схемы."
+        },
+        {
+          "label": "Интеграции",
+          "text": "подключение по QR, вход через Яндекс SSO и e-mail уведомления."
+        },
+        {
+          "label": "AI и RAG-пайплайн",
+          "text": "генерация вопросов из PDF/DOCX/TXT на локальной Qwen 2.5 7B (Ollama, GPU) с эмбеддингами BAAI/bge-m3 и кэшированием результатов парсинга по SHA-256."
+        },
+        {
+          "label": "Оптимизация LangGraph",
+          "text": "граф из 4 агентов (Guard, Policy, Generator, QA) с общим состоянием и циклом самоисправления. Заменил медленного LLM-критика на строгую Pydantic-валидацию на Python — время генерации сократилось с 30 до 7 минут, доля валидного JSON выросла до 100%."
+        }
+      ],
+      "tags": [
+        "Python",
+        "FastAPI",
+        "WebSockets",
+        "PostgreSQL",
+        "JSONB",
+        "Redis",
+        "Celery",
+        "LangGraph",
+        "RAG",
+        "Qwen 2.5",
+        "Ollama",
+        "Pydantic v2",
+        "Docker"
+      ],
+      "links": {
+        "github": "",
+        "demo": ""
+      },
+      "image": "",
+      "nda": false
+    },
+    {
+      "id": "raft-reviewer",
+      "visible": true,
+      "featured": false,
+      "title": "AI-ревьюер Merge Request’ов для GitLab",
+      "period": "Апрель — Май 2026",
+      "categories": ["backend", "ai"],
+      "badges": [
+        { "text": "Стажировка · Raft", "type": "accent" },
+        { "text": "NDA", "type": "amber" }
+      ],
+      "subtitle": "Мультиагентный сервис автоматического аудита кодовой базы в GitLab при создании и обновлении Merge Request’ов.",
+      "metrics": [],
+      "result": "Полный цикл поставки: оркестратор, хранение статистики в PostgreSQL, Docker, Nginx и 3-этапный GitLab CI/CD.",
+      "details": [
+        {
+          "label": "Оркестратор",
+          "text": "разработал сервис на Python с использованием GitlabClient — безопасное подключение к репозиториям, фильтрация diff-файлов и нормализация контекста перед отправкой в LLM."
+        },
+        {
+          "label": "Аналитика",
+          "text": "спроектировал схему PostgreSQL для логирования проверок и агрегации статистики качества кода по проектам."
+        },
+        {
+          "label": "Инфраструктура",
+          "text": "упаковал сервис в Docker-контейнер, настроил Nginx и трёхэтапный пайплайн GitLab CI/CD (build → test → deploy)."
+        }
+      ],
+      "tags": [
+        "Python",
+        "GitlabClient",
+        "LLM",
+        "PostgreSQL",
+        "Docker",
+        "Nginx",
+        "GitLab CI/CD"
+      ],
+      "links": {
+        "github": "",
+        "demo": ""
+      },
+      "image": "",
+      "nda": true
+    },
+    {
+      "id": "fruct-storage",
+      "visible": true,
+      "featured": false,
+      "title": "Модуль локального хранилища и миграции данных",
+      "period": "Ноябрь 2024 — Июнь 2025",
+      "categories": ["cpp", "backend"],
+      "badges": [{ "text": "Командный проект · FRUCT", "type": "accent" }],
+      "subtitle": "Модуль интеграции локальной БД и потокового импорта данных в рамках исследовательского проекта (8 месяцев в команде).",
+      "metrics": [],
+      "result": "Потоковый парсинг JSON-каталогов и загрузка в SQLite без блокировки пользовательского интерфейса.",
+      "details": [
+        {
+          "label": "Модель данных",
+          "text": "спроектировал реляционную схему SQLite с учётом графа взаимосвязей разнородных сущностей."
+        },
+        {
+          "label": "Производительность",
+          "text": "написал движок на C++ (Qt) для парсинга каталогов неструктурированных JSON-документов и их потоковой загрузки в БД."
+        }
+      ],
+      "tags": ["C++", "Qt", "SQLite", "JSON", "Data Migration"],
+      "links": {
+        "github": "",
+        "demo": ""
+      },
+      "image": "",
+      "nda": false
+    },
+    {
+      "id": "cartoon-classifier",
+      "visible": true,
+      "featured": false,
+      "title": "Классификация кадров мультфильмов (CV)",
+      "period": "Учебный проект",
+      "categories": ["ml"],
+      "badges": [{ "text": "ML / DL", "type": "green" }],
+      "subtitle": "Пайплайн дообучения (fine-tuning) свёрточной нейросети ResNet-18 на датасете с Kaggle (10 классов изображений).",
+      "metrics": [],
+      "result": "Оптимизированная загрузка данных под ограниченные RAM/VRAM и Early Stopping по F1-macro.",
+      "details": [
+        {
+          "label": "Обучение",
+          "text": "построил пайплайн fine-tuning модели ResNet-18 на PyTorch для классификации 10 классов изображений."
+        },
+        {
+          "label": "Аугментации и ресурсы",
+          "text": "настроил RandomResizedCrop, ColorJitter, RandomRotation; оптимизировал DataLoader под ограниченную память RAM/VRAM и внедрил Early Stopping по метрике F1-macro."
+        }
+      ],
+      "tags": ["Python", "PyTorch", "ResNet-18", "Computer Vision", "Kaggle"],
+      "links": {
+        "github": "",
+        "demo": ""
+      },
+      "image": "",
+      "nda": false
+    },
+    {
+      "id": "system-monitor",
+      "visible": true,
+      "featured": false,
+      "title": "System Monitoring Tool",
+      "period": "Pet-проект",
+      "categories": ["backend"],
+      "badges": [{ "text": "Автоматизация", "type": "default" }],
+      "subtitle": "Лёгкий асинхронный инструмент мониторинга ресурсов сервера (CPU, RAM, Disk I/O) с алертингом и управлением через Telegram.",
+      "metrics": [],
+      "result": "Оповещения при превышении пороговых значений и запрос сводки командой /status.",
+      "details": [
+        {
+          "label": "Асинхронный сбор метрик",
+          "text": "фоновый Python-скрипт на базе psutil для контроля загрузки CPU, оперативной памяти и дисковой подсистемы."
+        },
+        {
+          "label": "Telegram-интеграция",
+          "text": "автоматические алерты при пересечении порогов и интерактивная команда /status для проверки состояния сервера с телефона."
+        }
+      ],
+      "tags": ["Python", "AsyncIO", "psutil", "Telegram API", "Linux"],
+      "links": {
+        "github": "",
+        "demo": ""
+      },
+      "image": "",
+      "nda": false
+    },
+    {
+      "id": "hidden-chat",
+      "visible": true,
+      "featured": false,
+      "title": "Hidden Chat — анонимный чат в реальном времени",
+      "period": "Учебный проект",
+      "categories": ["backend"],
+      "badges": [{ "text": "WebSockets", "type": "default" }],
+      "subtitle": "Легковесный онлайн-чат с обменом сообщениями через WebSockets без регистрации.",
+      "metrics": [],
+      "result": "Компактный проект для отработки двунаправленной связи FastAPI ↔ браузер.",
+      "details": [
+        {
+          "label": "Сервер и клиент",
+          "text": "бэкенд на FastAPI с поддержкой WebSocket-соединений и минималистичный фронтенд на JavaScript."
+        }
+      ],
+      "tags": ["Python", "FastAPI", "WebSockets", "JavaScript"],
+      "links": {
+        "github": "",
+        "demo": ""
+      },
+      "image": "",
+      "nda": false
+    },
+    {
+      "id": "cpp-perceptron",
+      "visible": true,
+      "featured": false,
+      "title": "Однослойный перцептрон с нуля на C++",
+      "period": "Учебный проект",
+      "categories": ["cpp", "ml"],
+      "badges": [{ "text": "From Scratch", "type": "default" }],
+      "subtitle": "Реализация базовой нейронной сети на чистом C++ без сторонних библиотек для глубокого понимания математики обучения.",
+      "metrics": [],
+      "result": "Ручная реализация матричных операций и алгоритма обратного распространения ошибки.",
+      "details": [
+        {
+          "label": "Без зависимостей",
+          "text": "операции над матрицами, прямой проход, вычисление градиентов и алгоритм обратного распространения ошибки (backpropagation) на чистом C++."
+        }
+      ],
+      "tags": ["C++", "Math", "Backpropagation", "Algorithms"],
+      "links": {
+        "github": "",
+        "demo": ""
+      },
+      "image": "",
+      "nda": false
+    }
+  ]
+}

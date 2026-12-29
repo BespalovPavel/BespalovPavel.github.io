@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Павел Беспалов — Python Backend & AI Engineer</title>
+    <meta
+      name="description"
+      content="Портфолио Павла Беспалова: Python Backend (FastAPI, AsyncIO, PostgreSQL, Redis), AI/LLM пайплайны (LangGraph, RAG, Ollama) и инженерные проекты."
+    />
+    <meta
+      property="og:title"
+      content="Павел Беспалов — Python Backend & AI Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Проекты, архитектура, метрики и контакты."
+    />
+    <meta property="og:type" content="website" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles/tokens.css" />
+    <link rel="stylesheet" href="./styles/base.css" />
+    <link rel="stylesheet" href="./styles/components.css" />
+    <script type="module" src="./js/main.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" id="brand-initials">PB</span>
+          <span id="brand-name">Павел Беспалов</span>
+        </a>
+        <nav class="nav" aria-label="Основная навигация">
+          <a href="#projects">Проекты</a>
+          <a href="#experience">Опыт</a>
+          <a href="#skills">Стек</a>
+          <a href="#contacts">Контакты</a>
+          <button
+            class="theme-btn"
+            id="theme-toggle"
+            type="button"
+            aria-label="Переключить тему"
+            title="Переключить тему"
+          >
+            <svg
+              id="theme-icon-sun"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              hidden
+            >
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg
+              id="theme-icon-moon"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="status-badge" id="hero-status" hidden>
+            <span class="status-dot"></span>
+            <span id="hero-status-text"></span>
+          </div>
+
+          <h1 id="hero-name">Павел Беспалов</h1>
+          <p class="hero-role" id="hero-role"></p>
+          <p class="hero-lead" id="hero-lead"></p>
+
+          <div class="hero-actions" id="hero-actions"></div>
+          <div class="hero-meta" id="hero-meta"></div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Портфолио</p>
+              <h2>Проекты</h2>
+            </div>
+            <div
+              class="filters"
+              id="filters"
+              role="tablist"
+              aria-label="Фильтр проектов"
+            ></div>
+          </div>
+
+          <div
+            class="projects-grid"
+            id="projects-grid"
+            aria-live="polite"
+          ></div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="container two-col">
+          <div class="panel">
+            <p class="eyebrow">Опыт и образование</p>
+            <h2 class="panel-title">Путь</h2>
+            <div class="timeline" id="timeline"></div>
+          </div>
+
+          <div class="panel" id="skills">
+            <p class="eyebrow">Технологии</p>
+            <h2 class="panel-title">Рабочий стек</h2>
+            <div class="skill-groups" id="skill-groups"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contacts">
+      <div class="container">
+        <div class="footer-card">
+          <div>
+            <h3>Ищете разработчика в команду?</h3>
+            <p>
+              Быстрее всего отвечаю в Telegram. Буду рад обсудить задачи,
+              показать код подробнее и пройти техническое интервью.
+            </p>
+          </div>
+          <div class="footer-actions" id="footer-actions"></div>
+        </div>
+
+        <div class="footer-bottom">
+          <span id="footer-copy"></span>
+          <span
+            >Нативные ES Modules ·
+            <a
+              id="footer-github"
+              class="underline-link"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            ></span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <button
+          class="modal-close"
+          id="modal-close"
+          type="button"
+          aria-label="Закрыть окно"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,104 @@
+{
+  "name": "Павел Беспалов",
+  "initials": "PB",
+  "role": "Python Backend (FastAPI, Django-DRF, PostgreSQL) & AI/LLM Engineer",
+  "status": "Открыт к предложениям · Junior Python Backend / AI Engineer",
+  "location": "Ярославль · готов к удалёнке · готов к переезду",
+  "lead": "Выпускник ПМИ (ЯрГУ) с олимпиадной базой по алгоритмам. Делаю асинхронный бэкенд и встраиваю LLM-пайплайны в работающие сервисы — от схемы БД и API до Docker и CI/CD. Здесь собраны все мои проекты, включая те, что не поместились в резюме.",
+  "contacts": {
+    "telegramUrl": "https://t.me/irfornes",
+    "telegramHandle": "@irfornes",
+    "email": "besp.pavel@mail.ru",
+    "github": "https://github.com/BespalovPavel"
+  },
+  "resumes": [
+    {
+      "label": "Резюме Backend (PDF)",
+      "url": ""
+    },
+    {
+      "label": "Резюме AI/LLM (PDF)",
+      "url": ""
+    }
+  ],
+  "timeline": [
+    {
+      "title": "Raft Digital Solutions",
+      "date": "Апрель — Май 2026",
+      "sub": "Python / AI Engineer (стажировка)",
+      "desc": "Разработка AI-ревьюера MR для GitLab: Python-оркестратор, PostgreSQL, Docker, Nginx, GitLab CI/CD."
+    },
+    {
+      "title": "FRUCT (исследовательский проект)",
+      "date": "Ноябрь 2024 — Июнь 2025",
+      "sub": "C++ Developer · 8 месяцев в команде",
+      "desc": "Модуль локального хранилища (SQLite) и потоковый импорт неструктурированных JSON-данных на C++ (Qt)."
+    },
+    {
+      "title": "ЯрГУ им. П.Г. Демидова",
+      "date": "2022 — 2026",
+      "sub": "ИВТ · Прикладная математика и информатика (бакалавриат)",
+      "desc": "Фундаментальная подготовка по математике, алгоритмам и разработке ПО."
+    },
+    {
+      "title": "МФТИ (ФПМИ)",
+      "date": "1 семестр курса DLS",
+      "sub": "Курс по глубокому обучению и нейронным сетям",
+      "desc": "Основы PyTorch, свёрточные архитектуры, регуляризация и практика обучения моделей."
+    },
+    {
+      "title": "ГОАУ ДО ЯО ЦДЮТТ",
+      "date": "2018 — 2022",
+      "sub": "Спортивное программирование",
+      "desc": "Python, C++, C, Pascal · олимпиадные алгоритмы и структуры данных."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Языки и базы данных",
+      "items": ["Python 3.12+", "SQL", "PostgreSQL", "Redis", "SQLite", "C++"]
+    },
+    {
+      "group": "Backend и архитектура",
+      "items": [
+        "FastAPI",
+        "AsyncIO",
+        "SQLAlchemy 2.0",
+        "Pydantic v2",
+        "Celery",
+        "WebSockets",
+        "REST API",
+        "Django-DRF"
+      ]
+    },
+    {
+      "group": "AI / LLM",
+      "items": [
+        "LangGraph",
+        "RAG",
+        "BAAI/bge-m3",
+        "Ollama (Qwen)",
+        "Self-Correction loops",
+        "PyTorch",
+        "Scikit-learn",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn"
+      ]
+    },
+    {
+      "group": "Инфраструктура и инструменты",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Git",
+        "Linux",
+        "uv",
+        "pip",
+        "Nginx",
+        "GitLab CI/CD"
+      ]
+    }
+  ]
+}
